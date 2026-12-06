@@ -33,14 +33,11 @@ Dernière exécution vérifiée : **54 tests, 0 échec, 0 erreur** (Python 3.10.
 
 ## Déploiement sur Render (depuis GitHub)
 
-Le dépôt contient un blueprint [`render.yaml`](render.yaml) : Render installe les dépendances, collecte les fichiers statiques, applique les migrations et crée les données de démonstration.
+Le dépôt contient un blueprint [render.yaml](https://pfel.onrender.com/) : Render installe les dépendances, collecte les fichiers statiques, applique les migrations et crée les données de démonstration.
 
 [![Déployer sur Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aimenachraff-jpg/pfel)
 
-1. Se connecter à [Render](https://dashboard.render.com) avec le compte GitHub.
-2. **New → Blueprint**, choisir le dépôt `pfel`, puis **Apply**.
-3. Renseigner `DEMO_PASSWORD` (le mot de passe des comptes de démonstration) et valider.
-4. Attendre la fin du déploiement : l'URL `https://pfel-xxxx.onrender.com` apparaît dans le tableau de bord.
+
 
 Chaque `git push` sur `main` redéploie automatiquement le service. Si `DEMO_PASSWORD` est laissé vide, un mot de passe aléatoire est généré et affiché dans les logs de déploiement.
 
