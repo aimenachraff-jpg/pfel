@@ -5,4 +5,8 @@ set -o errexit
 pip install -r requirements.txt
 python manage.py collectstatic --noinput
 python manage.py migrate --noinput
-python manage.py seed_demo --password "${DEMO_PASSWORD:-}"
+if [ -n "${DEMO_PASSWORD:-}" ]; then
+  python manage.py seed_demo --password "$DEMO_PASSWORD"
+else
+  python manage.py seed_demo
+fi

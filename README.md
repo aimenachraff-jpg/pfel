@@ -33,11 +33,13 @@ Dernière exécution vérifiée : **54 tests, 0 échec, 0 erreur** (Python 3.10.
 
 ## Déploiement sur Render (depuis GitHub)
 
-Le dépôt contient un blueprint [render.yaml](https://pfel.onrender.com/) : Render installe les dépendances, collecte les fichiers statiques, applique les migrations et crée les données de démonstration.
+Le dépôt contient un blueprint [render.yaml](render.yaml) : Render installe les dépendances, collecte les fichiers statiques, applique les migrations et crée les données de démonstration.
 
 [![Link](https://render.com/images/deploy-to-render-button.svg)](https://pfel.onrender.com/)
 
+Site en ligne : <https://pfel.onrender.com/>
 
+Plan gratuit : le service s'endort après 15 minutes sans trafic (réveil en une minute environ) et son disque est éphémère — les données sont réinitialisées à chaque redéploiement ou mise en veille ; `start.sh` recrée la base et les comptes de démonstration à chaque réveil.
 
 ## Scénario de démonstration (5 min)
 
