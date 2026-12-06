@@ -632,7 +632,7 @@ All routes below are defined in `elearning/urls.py`; `config/urls.py` also mount
 
 ![Use-case view: actors and their goals.](docs/figures/use-case.png){width=100%}
 
-The diagram shows the four actors and their main goals. Student goals cover the learning cycle; teacher goals cover course delivery and grading; the administrator oversees accounts and courses. The detailed use-case specifications are in `docs/02-design.md`.
+The diagram shows the four actors and their main goals. Student goals cover the learning cycle; teacher goals cover course delivery and grading; the administrator oversees accounts and courses. All authenticated roles also receive in-app notifications for course events (F15, Section 8.3). The detailed use-case specifications are in `docs/02-design.md`.
 
 ```{=latex}
 \clearpage
