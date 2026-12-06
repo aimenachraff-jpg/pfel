@@ -1,5 +1,5 @@
-% PDF styling for the PFEL project report.
-% Used by docs/build-report.ps1 through pandoc -H.
+% Mise en forme du rapport de projet PFEL.
+% Utilisé par docs/build-report.ps1 via pandoc -H.
 \usepackage{xcolor}
 \definecolor{pfelblue}{HTML}{1F3A5F}
 \definecolor{pfelaccent}{HTML}{2E86AB}
@@ -12,8 +12,8 @@
 \floatplacement{figure}{H}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{pfelgray}PFEL --- e-Learning Platform}
-\fancyhead[R]{\small\color{pfelgray}Project Deliverable Report}
+\fancyhead[L]{\small\color{pfelgray}PFEL --- Plateforme d'apprentissage en ligne}
+\fancyhead[R]{\small\color{pfelgray}Rapport de projet}
 \fancyfoot[C]{\small\color{pfelgray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \fancypagestyle{plain}{%
@@ -33,20 +33,27 @@
   \begin{titlepage}
   \thispagestyle{empty}
   \centering
-  \vspace*{2.2cm}
+  \vspace*{1.5cm}
   {\color{pfelaccent}\rule{\linewidth}{2pt}}\\[0.5cm]
   {\Huge\bfseries\color{pfelblue} PFEL\par}
-  \vspace{0.25cm}
-  {\LARGE e-Learning Platform\par}
-  \vspace{1.0cm}
-  {\Large Project Deliverable Report\par}
+  \vspace{0.2cm}
+  {\LARGE Plateforme d'apprentissage en ligne\par}
+  \vspace{0.8cm}
+  {\Large Rapport de projet\par}
   \vspace{0.35cm}
-  {\large Module PFEL --- M2 IAA\par}
+  {\large Module PFEL --- Master 2 IAA\par}
+  \vspace{0.25cm}
+  {\large Sous la responsabilité de Mme Bendella\par}
+  \vspace{1.1cm}
+  {\large Réalisé par\par}
+  \vspace{0.2cm}
+  {\large Chekalil Aimene Charef Eddine \quad (Groupe 1)\par}
+  {\large Ouadaha Mustapha \quad (Groupe 2)\par}
   \vfill
   {\large \@date\par}
   \vspace{0.8cm}
   {\color{pfelaccent}\rule{\linewidth}{2pt}}\\[0.4cm]
-  {\small Repository: \href{https://github.com/aimenachraff-jpg/pfel}{github.com/aimenachraff-jpg/pfel}\par}
+  {\small Dépôt : \href{https://github.com/aimenachraff-jpg/pfel}{github.com/aimenachraff-jpg/pfel}\par}
   \end{titlepage}
 }
 \makeatother

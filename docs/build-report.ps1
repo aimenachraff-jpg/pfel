@@ -1,13 +1,13 @@
-# Build the deliverable PDF from PROJECT-REPORT.md.
-# Requires Pandoc (with xelatex) on PATH.
+# Construit le PDF du rapport à partir de RAPPORT-PROJET.md.
+# Nécessite Pandoc (avec XeLaTeX) dans le PATH.
 param(
-    [string]$Output = (Join-Path (Split-Path -Parent $PSScriptRoot) 'PFEL-Project-Report.pdf')
+    [string]$Output = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Rapport-Projet-PFEL.pdf')
 )
 
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
-    pandoc 'PROJECT-REPORT.md' `
+    pandoc 'RAPPORT-PROJET.md' `
         --to pdf `
         --pdf-engine=xelatex `
         --toc `
@@ -26,9 +26,9 @@ try {
         -o $Output
 
     if ($LASTEXITCODE -ne 0) {
-        throw "pandoc failed with exit code $LASTEXITCODE"
+        throw "pandoc a échoué avec le code $LASTEXITCODE"
     }
-    Write-Host "PDF written to $Output"
+    Write-Host "PDF écrit dans $Output"
 }
 finally {
     Pop-Location

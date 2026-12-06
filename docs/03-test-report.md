@@ -1,7 +1,7 @@
 # 3. Test report
 
-## Executed (real runs, 23 Oct 2026, Python 3.12, Django 6.1.2)
-**Command:** `python manage.py test` → **54 tests, 0 failures, 0 errors** (OK, ~47 s; slow because passwords are really hashed).
+## Executed (real run, 6 Dec 2026, Python 3.10.11, Django 5.2.20)
+**Command:** `python manage.py test` → **54 tests, 0 failures, 0 errors** (OK, ~35 s; slow because passwords are really hashed).
 
 | Area | Tests (examples) | Result |
 |---|---|---|

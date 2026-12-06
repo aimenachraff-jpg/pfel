@@ -1,44 +1,57 @@
-# PFEL — e-Learning platform (Django)
-University project (M2 IAA, 2026): courses, materials, assignments, grades, announcements, progress tracking, three roles (administrator, teacher, student).
+# PFEL — Plateforme d'apprentissage en ligne (Django)
 
-## Install & run
+Projet universitaire du **Master 2 IAA (2026)**, module **PFEL**, réalisé sous la responsabilité de **Mme Bendella** par **Chekalil Aimene Charef Eddine** (Groupe 1) et **Ouadaha Mustapha** (Groupe 2).
+
+La plateforme couvre les cours, les supports, les devoirs, les notes, les annonces et le suivi de progression, avec trois rôles : administrateur, enseignant et étudiant.
+
+## Installation et lancement
+
 ```bash
-python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
+python -m venv venv && source venv/bin/activate      # Windows : venv\Scripts\activate
 pip install -r requirements.txt
-python manage.py migrate                              # creates db.sqlite3
-python manage.py seed_demo                            # demo accounts; password is random and printed once
-# or choose it:  python manage.py seed_demo --password "YourDemoPassword1!"
+python manage.py migrate                              # crée db.sqlite3
+python manage.py seed_demo                            # comptes de démo ; mot de passe aléatoire affiché une fois
+# ou choisissez-le : python manage.py seed_demo --password "YourDemoPassword1!"
 python manage.py runserver
 ```
-Open http://127.0.0.1:8000/ . Demo users: `admin`, `teacher1`, `teacher2`, `student1`…`student4` (password printed by `seed_demo`).
-Own admin: `python manage.py createsuperuser` (automatically gets the administrator role).
+
+Ouvrir <http://127.0.0.1:8000/>. Comptes de démonstration : `admin`, `teacher1`, `teacher2`, `student1`…`student4` (mot de passe affiché par `seed_demo`).
+
+Pour créer votre propre administrateur : `python manage.py createsuperuser` (le rôle administrateur est attribué automatiquement).
 
 ## Configuration
-Optional `.env` (see `.env.example`): `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`. Without a secret key a random one is generated at startup (development only). No credentials are stored in the code.
+
+Fichier `.env` facultatif (voir `.env.example`) : `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`. Sans clé secrète, une clé aléatoire est générée au démarrage (développement uniquement). Aucun identifiant réel n'est stocké dans le code.
 
 ## Tests
+
 ```bash
-python manage.py test        # 54 tests, about 1 minute
+python manage.py test        # 54 tests, environ 35 secondes
 ```
 
-## Demo script (5 min)
-1. teacher1: dashboard → open *AI101* → add material → create assignment → post announcement.
-2. student4: sign in → catalogue → enroll in AI101 → mark material done → submit assignment (see progress bar).
-3. teacher1: assignment → submissions → grade with feedback.
-4. student4: *My grades* + notification bell.
-5. admin: Users → create a teacher, change a role.
+Dernière exécution vérifiée : **54 tests, 0 échec, 0 erreur** (Python 3.10.11, Django 5.2.20, SQLite).
+
+## Scénario de démonstration (5 min)
+
+1. `teacher1` : tableau de bord → ouvrir *AI101* → ajouter un support → créer un devoir → publier une annonce.
+2. `student4` : se connecter → catalogue → s'inscrire à AI101 → marquer un support terminé → soumettre le devoir (observer la barre de progression).
+3. `teacher1` : devoir → soumissions → noter avec commentaires.
+4. `student4` : *Mes notes* + cloche de notifications.
+5. `admin` : utilisateurs → créer un enseignant, modifier un rôle.
 
 ## Documentation
-- **Project report:** [`PROJECT-REPORT.md`](PROJECT-REPORT.md) — full deliverable report (scope, architecture, data model, security, tests, limitations).
-- **Report PDF:** [`PFEL-Project-Report.pdf`](PFEL-Project-Report.pdf) — A4 version submitted with the project; includes the use-case, class, sequence, activity and ERD diagrams.
-- `docs/01-requirements.md`, `docs/02-design.md` (UML, ERD, schema, architecture), `docs/03-test-report.md`, `docs/04-presentation-notes.md`.
-- Diagram sources and rendered images: `docs/figures/`.
 
-Rebuild the PDF (requires Pandoc + XeLaTeX):
+- **Rapport de projet (français) :** [`RAPPORT-PROJET.md`](RAPPORT-PROJET.md) — périmètre, architecture, modèle de données, sécurité, tests et limites.
+- **Rapport PDF :** [`Rapport-Projet-PFEL.pdf`](Rapport-Projet-PFEL.pdf) — version A4 prête à remettre, avec les diagrammes de cas d'utilisation, de classes, de séquence, d'activité et le diagramme entité-association.
+- `docs/01-requirements.md`, `docs/02-design.md` (UML, ERD, schéma, architecture), `docs/03-test-report.md`, `docs/04-presentation-notes.md`.
+- Sources et images des diagrammes : `docs/figures/`.
+
+Reconstruire le PDF (nécessite Pandoc + XeLaTeX) :
 
 ```powershell
 .\docs\build-report.ps1
 ```
 
-## Limitations
-No private messaging/forum, quizzes, e-mail notifications or password reset; SQLite; uploads checked by extension and size only. See docs/03-test-report.md for what was and was not tested.
+## Limites
+
+Pas de messagerie privée ni de forum, pas de quiz, pas de notifications e-mail ni de réinitialisation de mot de passe ; SQLite ; les fichiers téléversés sont contrôlés par extension et taille uniquement. Le rapport de tests (`docs/03-test-report.md`) précise ce qui a été testé et ce qui ne l'a pas été.

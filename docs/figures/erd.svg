@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1300" viewBox="0 0 1600 1300">
+<rect width="1600" height="1300" fill="#FFFFFF"/>
+<rect x="670.0" y="75.0" width="260" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="800" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">USER</text>
+<rect x="1220.0" y="75.0" width="260" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="1350" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">NOTIFICATION</text>
+<rect x="120.0" y="375.0" width="260" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="250" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">ENROLLMENT</text>
+<rect x="670.0" y="375.0" width="260" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="800" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">COURSE</text>
+<rect x="1200.0" y="375.0" width="300" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="1350" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">ANNOUNCEMENT</text>
+<rect x="120.0" y="695.0" width="260" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="250" y="750" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">MATERIAL</text>
+<rect x="670.0" y="695.0" width="260" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="800" y="750" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">ASSIGNMENT</text>
+<rect x="70.0" y="1015.0" width="360" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="250" y="1070" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">MATERIALCOMPLETION</text>
+<rect x="670.0" y="1015.0" width="260" height="90" rx="8" fill="#EAF2F8" stroke="#1F3A5F" stroke-width="2.2"/>
+<text x="800" y="1070" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#1F3A5F">SUBMISSION</text>
+<polyline points="800,165 800,375" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="825" y="270" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">enseigne</text>
+<text x="812" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="812" y="355" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="850,165 850,300 100,300 100,420 120,420" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="500" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">rejoint</text>
+<text x="862" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="112" y="405" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="670,420 380,420" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="525" y="402" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">accueille</text>
+<text x="650" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="400" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="720,465 340,695" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="520" y="585" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">contient</text>
+<text x="730" y="485" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="350" y="675" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="800,465 800,695" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="825" y="585" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">contient</text>
+<text x="812" y="490" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="812" y="670" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="930,420 1200,420" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="1075" y="405" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">diffuse</text>
+<text x="950" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="1180" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="900,165 1220,375" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="1080" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">publie</text>
+<text x="915" y="185" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="1205" y="360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="930,120 1220,120" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="1075" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">obtient</text>
+<text x="950" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="1200" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="250,785 250,1015" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="275" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">suivi par</text>
+<text x="262" y="810" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="262" y="990" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="670,120 40,120 40,1060 70,1060" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="52" y="600" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">effectue</text>
+<text x="650" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="55" y="1048" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="800,785 800,1015" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="825" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">obtient</text>
+<text x="812" y="810" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="812" y="990" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<polyline points="930,170 1560,170 1560,1180 800,1180 800,1105" fill="none" stroke="#5A6570" stroke-width="2"/>
+<text x="1100" y="1165" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1F2933">effectue</text>
+<text x="950" y="158" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">1</text>
+<text x="812" y="1168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F3A5F">*</text>
+<text x="40" y="1245" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#5A6570">1 = un, * = plusieurs</text>
+</svg>
