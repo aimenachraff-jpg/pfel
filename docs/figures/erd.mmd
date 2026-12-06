@@ -1,0 +1,16 @@
+%%{init: {"theme":"base","themeCSS":".nodeLabel, .edgeLabel, foreignObject { overflow: visible !important; }","themeVariables":{"primaryColor":"#EAF2F8","primaryBorderColor":"#1F3A5F","primaryTextColor":"#1F2933","lineColor":"#5A6570","fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"20px"},"er":{"minEntityWidth":280,"minEntityHeight":70,"entityPadding":20,"fontSize":20}}}%%
+erDiagram
+  USER ||--o{ COURSE : teaches
+  USER ||--o{ ENROLLMENT : has
+  COURSE ||--o{ ENROLLMENT : has
+  COURSE ||--o{ MATERIAL : contains
+  COURSE ||--o{ ASSIGNMENT : contains
+  COURSE ||--o{ ANNOUNCEMENT : has
+  USER ||--o{ ANNOUNCEMENT : writes
+  MATERIAL ||--o{ MATERIALCOMPLETION : tracked_by
+  USER ||--o{ MATERIALCOMPLETION : does
+  ASSIGNMENT ||--o{ SUBMISSION : receives
+  USER ||--o{ SUBMISSION : makes
+  USER ||--o{ NOTIFICATION : receives
+
+

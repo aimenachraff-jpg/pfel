@@ -30,8 +30,9 @@ python manage.py test        # 54 tests, about 1 minute
 
 ## Documentation
 - **Project report:** [`PROJECT-REPORT.md`](PROJECT-REPORT.md) — full deliverable report (scope, architecture, data model, security, tests, limitations).
-- **Report PDF:** [`PFEL-Project-Report.pdf`](PFEL-Project-Report.pdf) — A4 version submitted with the project.
+- **Report PDF:** [`PFEL-Project-Report.pdf`](PFEL-Project-Report.pdf) — A4 version submitted with the project; includes the use-case, class, sequence, activity and ERD diagrams.
 - `docs/01-requirements.md`, `docs/02-design.md` (UML, ERD, schema, architecture), `docs/03-test-report.md`, `docs/04-presentation-notes.md`.
+- Diagram sources and rendered images: `docs/figures/`.
 
 Rebuild the PDF (requires Pandoc + XeLaTeX):
 

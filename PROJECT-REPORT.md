@@ -88,6 +88,8 @@ These exclusions are limitations, not hidden omissions. Section 14 explains thei
 | Teacher | Owns courses; publishes materials, assignments and announcements; reviews submissions and grades them. |
 | Administrator | Manages users and roles, sees all courses, and may manage any course. Cannot demote or deactivate their own account. |
 
+The complete use-case diagram is reproduced in Appendix D.1; four detailed use-case specifications (submit, grade, enrol, manage users) are in `docs/02-design.md`. The matrix below is the compact view of the same permissions.
+
 ```{=latex}
 \needspace{17\baselineskip}
 ```
@@ -250,6 +252,8 @@ Course 1 -- * Announcement * ---- 1 User   (author)
 User 1 ---- * Notification
 ```
 
+The corresponding UML class diagram is in Appendix D.2 and the entity–relationship diagram in Appendix D.4; the full relational schema is in `docs/02-design.md`.
+
 ## Integrity rules
 
 - A student cannot enrol twice in the same course (database unique constraint).
@@ -277,28 +281,9 @@ User 1 ---- * Notification
 
 ## Submission and grading sequence
 
-```text
-Student                      Views / permissions                 Database
-   | POST /assignments/{id}/submit (file)  |                         |
-   |--------------------------------------->|                         |
-   |                                        | role=student?           |
-   |                                        | enrolled + published?   |
-   |                                        | validate file           |
-   |                                        |------------------------>| save Submission
-   |                                        |                         | is_late = now > due
-   |                                        |------------------------>| notify teacher
-   |<---------------------------------------| redirect + message      |
-   |                                        |                         |
-Teacher                      Views / permissions                 Database
-   | POST /teach/submissions/{id}/grade     |                         |
-   |--------------------------------------->|                         |
-   |                                        | teacher owns course?    |
-   |                                        | 0 <= grade <= max?      |
-   |                                        |------------------------>| save grade, feedback
-   |                                        |                         | graded_at = now
-   |                                        |------------------------>| notify student
-   |<---------------------------------------| redirect                |
-```
+![Submission and grading sequence.](docs/figures/sequence.png){width=100%}
+
+The same flow is shown with its decision points in the activity diagram in Appendix D.3.
 
 ## Progress calculation
 
@@ -517,6 +502,7 @@ A sensible roadmap is: (1) production settings and PostgreSQL, (2) e-mail notifi
 | Demo seed | `seed_demo.py` | Django management command; reproducible demo accounts and sample courses |
 | Requirements analysis | `docs/01-requirements.md` | Actors, F1–F16, N1–N7, assumptions |
 | Design document | `docs/02-design.md` | UML, ERD, schema, architecture, sequence and activity diagrams |
+| Diagram sources | `docs/figures/` | Mermaid/SVG sources and rendered PNGs used in this report |
 | Test report | `docs/03-test-report.md` | Executed tests and explicitly untested areas |
 | Presentation notes | `docs/04-presentation-notes.md` | Likely oral questions and answers |
 | Install/demo guide | `README.md` | Quick start, demo script and limitations |
@@ -639,3 +625,54 @@ All routes below are defined in `elearning/urls.py`; `config/urls.py` also mount
 - **Why flag late instead of blocking?** Pedagogical choice: the teacher decides the penalty; the platform records the fact.
 - **Why unique constraints?** Integrity at database level, even if application code has a bug: no double enrollment, submission or completion.
 - **What is not implemented?** Chat/forum, quizzes, e-mail, password reset, malware scanning, production hardening. Section 14 lists next steps: PostgreSQL, e-mail notifications, accessibility and browser testing, content scanning, then quizzes/forum/API.
+
+# UML design diagrams
+
+## Use-case diagram
+
+![Use-case view: actors and their goals.](docs/figures/use-case.png){width=100%}
+
+The diagram shows the four actors and their main goals. Student goals cover the learning cycle; teacher goals cover course delivery and grading; the administrator oversees accounts and courses. The detailed use-case specifications are in `docs/02-design.md`.
+
+```{=latex}
+\clearpage
+```
+
+## Class diagram
+
+![Domain class diagram (key attributes and methods).](docs/figures/class.png){width=95%}
+
+The class diagram mirrors the Django models, including multiplicities and ownership relationships. Section 7.1 lists the corresponding table columns and constraints.
+
+```{=latex}
+\clearpage
+```
+
+## Activity diagram
+
+![Submission and grading workflow with decision points.](docs/figures/activity.png){width=50%}
+
+The activity diagram expands the sequence diagram with the validation branches: a missing or invalid file, a late submission, and an out-of-range grade. Each failure path returns the user to the form with an explanatory message.
+
+```{=latex}
+\clearpage
+```
+
+## Entity–relationship diagram
+
+![Relational entity–relationship diagram.](docs/figures/erd.png){width=100%}
+
+The ERD shows the nine tables and their cardinalities. Foreign keys implement the relationships listed in Section 7.2; unique constraints implement the integrity rules in Section 7.3.
+
+# Assignment coverage
+
+The table maps the six objectives of the assignment brief to the delivered artefacts.
+
+| # | Assignment objective | Where it is addressed |
+|:--|:---------------------|:----------------------------------------|
+| 1 | Analyse functional and non-functional needs | Sections 2, 4 and 5; `docs/01-requirements.md` |
+| 2 | Identify actors and use cases | Section 3; Appendix D.1; use-case specifications in `docs/02-design.md` |
+| 3 | Elaborate the necessary UML diagrams | Appendix D.1–D.4 (use case, class, activity, ERD); sequence diagram in Section 8.1 |
+| 4 | Design a relational data model | Section 7 (entities, relationships, integrity); schema in `docs/02-design.md` |
+| 5 | Develop a role-adapted web application | Sections 6, 9, 10 and 11; application source in the repository |
+| 6 | Test and validate the features | Section 12; 54 automated tests; `docs/03-test-report.md` |

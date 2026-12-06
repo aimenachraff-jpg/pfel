@@ -1,0 +1,63 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EAF2F8","primaryBorderColor":"#1F3A5F","primaryTextColor":"#1F2933","lineColor":"#5A6570","fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"18px"}}}%%
+classDiagram
+  class User {
+    +string username
+    +string role
+    +bool is_active
+    +display_name()
+  }
+  class Course {
+    +string code
+    +string title
+    +bool is_published
+    +bool open_enrollment
+    +progress_for(student)
+  }
+  class Enrollment {
+    +datetime enrolled_at
+  }
+  class Material {
+    +string title
+    +file file
+    +string external_url
+  }
+  class MaterialCompletion {
+    +datetime completed_at
+  }
+  class Assignment {
+    +string title
+    +datetime due_date
+    +int max_grade
+    +is_past_due()
+  }
+  class Submission {
+    +file file
+    +bool is_late
+    +decimal grade
+    +string feedback
+    +datetime graded_at
+    +is_graded()
+  }
+  class Announcement {
+    +string title
+    +string body
+    +datetime created_at
+  }
+  class Notification {
+    +string message
+    +bool is_read
+    +datetime created_at
+  }
+
+  User "1" --> "*" Course : teaches
+  User "1" --> "*" Enrollment : has
+  Course "1" --> "*" Enrollment : receives
+  Course "1" --> "*" Material : contains
+  Material "1" --> "*" MaterialCompletion : tracked by
+  User "1" --> "*" MaterialCompletion : completes
+  Course "1" --> "*" Assignment : contains
+  Assignment "1" --> "*" Submission : receives
+  User "1" --> "*" Submission : makes
+  Course "1" --> "*" Announcement : has
+  User "1" --> "*" Announcement : authors
+  User "1" --> "*" Notification : receives
