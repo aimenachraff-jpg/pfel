@@ -1,0 +1,54 @@
+% PDF styling for the PFEL project report.
+% Used by docs/build-report.ps1 through pandoc -H.
+\usepackage{xcolor}
+\definecolor{pfelblue}{HTML}{1F3A5F}
+\definecolor{pfelaccent}{HTML}{2E86AB}
+\definecolor{pfelgray}{HTML}{5A6570}
+
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{pfelgray}PFEL --- e-Learning Platform}
+\fancyhead[R]{\small\color{pfelgray}Project Deliverable Report}
+\fancyfoot[C]{\small\color{pfelgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{pfelgray}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\AtBeginEnvironment{longtable}{\small}
+\pretocmd{\section}{\needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{3\baselineskip}}{}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{2.2cm}
+  {\color{pfelaccent}\rule{\linewidth}{2pt}}\\[0.5cm]
+  {\Huge\bfseries\color{pfelblue} PFEL\par}
+  \vspace{0.25cm}
+  {\LARGE e-Learning Platform\par}
+  \vspace{1.0cm}
+  {\Large Project Deliverable Report\par}
+  \vspace{0.35cm}
+  {\large Module PFEL --- M2 IAA\par}
+  \vfill
+  {\large \@date\par}
+  \vspace{0.8cm}
+  {\color{pfelaccent}\rule{\linewidth}{2pt}}\\[0.4cm]
+  {\small Repository: \href{https://github.com/aimenachraff-jpg/pfel}{github.com/aimenachraff-jpg/pfel}\par}
+  \end{titlepage}
+}
+\makeatother
+
+\AtBeginDocument{%
+  \hypersetup{linkcolor=pfelblue,urlcolor=pfelblue}%
+}

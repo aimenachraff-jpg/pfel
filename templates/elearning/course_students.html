@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>{{ course.code }} — students</h1>
+<div class="tw"><table><tr><th>Student</th><th>Email</th><th>Enrolled</th><th>Progress</th></tr>
+{% for s, p, d in rows %}<tr><td>{{ s.display_name }}</td><td>{{ s.email }}</td><td>{{ d|date:"d/m/Y" }}</td><td><div class="row"><div class="bar"><i style="width:{{ p }}%"></i></div>{{ p }}%</div></td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No student enrolled.</td></tr>{% endfor %}</table></div>
+<p><a href="{% url 'course_detail' course.pk %}">← Back to course</a></p>{% endblock %}

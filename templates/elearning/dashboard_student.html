@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="row between"><h1>My learning</h1><a class="btn" href="{% url 'catalog' %}">Browse catalogue</a></div>
+<div class="grid">{% for c, p in rows %}<div class="card"><b>{{ c.code }}</b><h2><a href="{% url 'course_detail' c.pk %}">{{ c.title }}</a></h2>
+<p class="muted">{{ c.teacher.display_name }}</p><div class="bar"><i style="width:{{ p }}%"></i></div><p class="muted">{{ p }}% complete</p></div>
+{% empty %}<p class="muted">You are not enrolled in any course yet.</p>{% endfor %}</div>
+<div class="cols" style="margin-top:1rem"><div class="card"><h2>Upcoming deadlines</h2>
+{% for a in upcoming %}<div class="item"><a href="{% url 'course_detail' a.course_id %}">{{ a.title }}</a> <span class="muted">({{ a.course.code }})</span><div class="muted">Due {{ a.due_date|date:"d/m/Y H:i" }}</div></div>
+{% empty %}<p class="muted">No pending deadline.</p>{% endfor %}</div>
+<div class="card"><h2>Latest announcements</h2>{% for a in recent %}<div class="item"><b>{{ a.title }}</b><div class="muted">{{ a.course.code }} · {{ a.created_at|date:"d/m" }}</div></div>
+{% empty %}<p class="muted">Nothing yet.</p>{% endfor %}</div></div>{% endblock %}

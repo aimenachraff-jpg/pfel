@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="card narrow" style="max-width:640px"><h1>Grade submission</h1>
+<p class="muted">{{ s.student.display_name }} — {{ s.assignment.title }} (max {{ s.assignment.max_grade }})<br>
+<a href="{% url 'download_submission' s.pk %}">Download file</a>{% if s.comment %}<br>Student comment: {{ s.comment }}{% endif %}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save grade</button></form></div>{% endblock %}

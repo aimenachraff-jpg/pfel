@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>My grades</h1>
+<div class="tw"><table><tr><th>Course</th><th>Assignment</th><th>Grade</th><th>Feedback</th></tr>
+{% for s in subs %}<tr><td>{{ s.assignment.course.code }}</td><td>{{ s.assignment.title }}</td><td><b>{{ s.grade|floatformat:"-2" }}</b> / {{ s.assignment.max_grade }}</td><td>{{ s.feedback|default:"—" }}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No grade yet.</td></tr>{% endfor %}</table></div>
+{% if pending %}<h2 style="margin-top:1.5rem">Awaiting grading</h2><div class="card">{% for s in pending %}<div class="item">{{ s.assignment.course.code }} — {{ s.assignment.title }} <span class="pill warn">submitted</span></div>{% endfor %}</div>{% endif %}{% endblock %}

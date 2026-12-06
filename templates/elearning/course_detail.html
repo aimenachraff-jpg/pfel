@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}{{ course.title }}{% endblock %}{% block content %}
+<div class="row between"><div><span class="pill">{{ course.code }}</span>
+{% if can_manage %}{% if course.is_published %}<span class="pill ok">published</span>{% else %}<span class="pill warn">draft</span>{% endif %}{% endif %}
+<h1>{{ course.title }}</h1><p class="muted">Teacher: {{ course.teacher.display_name }}</p></div>
+{% if can_manage %}<div class="row"><a class="btn sec sm" href="{% url 'course_edit' course.pk %}">Edit</a><a class="btn sec sm" href="{% url 'course_students' course.pk %}">Students ({{ n_students }})</a>
+<form method="post" action="{% url 'course_toggle' course.pk %}">{% csrf_token %}<button class="btn sm">{% if course.is_published %}Unpublish{% else %}Publish{% endif %}</button></form></div>
+{% elif user.is_student %}<form method="post" action="{% url 'unenroll' course.pk %}">{% csrf_token %}<button class="btn sec sm">Leave course</button></form>{% endif %}</div>
+<p>{{ course.description|linebreaksbr }}</p>
+{% if user.is_student %}<div class="card"><div class="row"><b>Progress</b><div class="bar" style="flex:1"><i style="width:{{ progress }}%"></i></div>{{ progress }}%</div></div>{% endif %}
+<div class="cols" style="margin-top:1rem"><div>
+<div class="card"><div class="row between"><h2>Materials</h2>{% if can_manage %}<a class="btn sm" href="{% url 'material_create' course.pk %}">+ Add</a>{% endif %}</div>
+{% for m, done in materials %}<div class="item row between"><div><b>{{ m.title }}</b><div class="muted">{{ m.description }}</div>
+{% if m.file %}<a href="{% url 'download_material' m.pk %}">Download file</a>{% endif %}{% if m.external_url %} <a href="{{ m.external_url }}" rel="noopener noreferrer" target="_blank">Open link</a>{% endif %}</div>
+<div>{% if user.is_student %}<form method="post" action="{% url 'material_complete' m.pk %}">{% csrf_token %}<button class="btn sm {% if not done %}sec{% endif %}">{% if done %}✓ Done{% else %}Mark as done{% endif %}</button></form>
+{% elif can_manage %}<form method="post" action="{% url 'material_delete' m.pk %}">{% csrf_token %}<button class="btn bad sm">Delete</button></form>{% endif %}</div></div>
+{% empty %}<p class="muted">No material yet.</p>{% endfor %}</div>
+<div class="card" style="margin-top:1rem"><div class="row between"><h2>Assignments</h2>{% if can_manage %}<a class="btn sm" href="{% url 'assignment_create' course.pk %}">+ New</a>{% endif %}</div>
+{% for a, s in assignments %}<div class="item row between"><div><b>{{ a.title }}</b> <span class="pill {% if a.is_past_due %}bad{% else %}warn{% endif %}">due {{ a.due_date|date:"d/m H:i" }}</span>
+<div class="muted">{{ a.description|truncatewords:30 }}</div>
+{% if user.is_student %}{% if s %}{% if s.is_graded %}<span class="pill ok">Grade {{ s.grade|floatformat:"-2" }}/{{ a.max_grade }}</span> {{ s.feedback }}{% else %}<span class="pill warn">submitted — awaiting grade</span>{% endif %}{% if s.is_late %} <span class="pill bad">late</span>{% endif %}{% else %}<span class="pill bad">not submitted</span>{% endif %}{% endif %}</div>
+<div class="row">{% if user.is_student %}{% if not s or not s.is_graded %}<a class="btn sm" href="{% url 'submit_assignment' a.pk %}">{% if s %}Resubmit{% else %}Submit{% endif %}</a>{% endif %}
+{% elif can_manage %}<a class="btn sm sec" href="{% url 'assignment_submissions' a.pk %}">Submissions ({{ a.n_sub }})</a>
+<form method="post" action="{% url 'assignment_delete' a.pk %}">{% csrf_token %}<button class="btn bad sm">Delete</button></form>{% endif %}</div></div>
+{% empty %}<p class="muted">No assignment yet.</p>{% endfor %}</div></div>
+<div class="card"><div class="row between"><h2>Announcements</h2>{% if can_manage %}<a class="btn sm" href="{% url 'announcement_create' course.pk %}">+ Post</a>{% endif %}</div>
+{% for a in announcements %}<div class="item"><b>{{ a.title }}</b><div class="muted">{{ a.created_at|date:"d/m/Y H:i" }}</div>{{ a.body|linebreaksbr }}</div>
+{% empty %}<p class="muted">No announcement.</p>{% endfor %}</div></div>{% endblock %}

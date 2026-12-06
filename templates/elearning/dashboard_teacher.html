@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="row between"><h1>My courses</h1><a class="btn" href="{% url 'course_create' %}">+ New course</a></div>
+<div class="grid">{% for c in courses %}<div class="card"><div class="row between"><b>{{ c.code }}</b>
+{% if c.is_published %}<span class="pill ok">published</span>{% else %}<span class="pill warn">draft</span>{% endif %}</div>
+<h2><a href="{% url 'course_detail' c.pk %}">{{ c.title }}</a></h2><p class="muted">{{ c.n_students }} student{{ c.n_students|pluralize }}</p>
+<a class="btn sm sec" href="{% url 'course_students' c.pk %}">Students</a> <a class="btn sm sec" href="{% url 'course_edit' c.pk %}">Edit</a></div>
+{% empty %}<p class="muted">You have no course yet.</p>{% endfor %}</div>
+<div class="card" style="margin-top:1rem"><h2>Submissions waiting for a grade</h2>
+{% for s in pending %}<div class="item"><a href="{% url 'grade_submission' s.pk %}">{{ s.student.display_name }} — {{ s.assignment.title }}</a>
+{% if s.is_late %}<span class="pill bad">late</span>{% endif %}<div class="muted">{{ s.submitted_at|date:"d/m/Y H:i" }}</div></div>
+{% empty %}<p class="muted">Nothing to grade.</p>{% endfor %}</div>{% endblock %}

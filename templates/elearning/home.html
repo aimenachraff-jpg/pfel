@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="hero"><h1>Learn, teach and track progress in one place</h1>
+<p class="muted">Courses, materials, assignments, grades and announcements — with a dedicated space for administrators, teachers and students.</p>
+<p class="row" style="justify-content:center"><a class="btn" href="{% url 'login' %}">Log in</a><a class="btn sec" href="{% url 'register' %}">Create student account</a></p>
+<p class="muted">{{ course_count }} course{{ course_count|pluralize }} available</p></div>
+<div class="grid"><div class="card"><h2>👩‍🏫 Teachers</h2><p class="muted">Create courses, publish materials, set deadlines, grade work and post announcements.</p></div>
+<div class="card"><h2>🎓 Students</h2><p class="muted">Enroll, follow courses, submit assignments and see your grades and progress.</p></div>
+<div class="card"><h2>🛠 Administrators</h2><p class="muted">Manage users, roles and the course catalogue.</p></div></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="row between"><h1>All courses</h1><a class="btn" href="{% url 'course_create' %}">+ New course</a></div>
+<div class="tw"><table><tr><th>Code</th><th>Title</th><th>Teacher</th><th>Students</th><th>Status</th><th></th></tr>
+{% for c in courses %}<tr><td>{{ c.code }}</td><td><a href="{% url 'course_detail' c.pk %}">{{ c.title }}</a></td><td>{{ c.teacher.display_name }}</td><td>{{ c.n }}</td>
+<td>{% if c.is_published %}<span class="pill ok">published</span>{% else %}<span class="pill warn">draft</span>{% endif %}</td><td><a href="{% url 'course_edit' c.pk %}">Edit</a></td></tr>{% endfor %}</table></div>{% endblock %}

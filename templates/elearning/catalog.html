@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h1>Course catalogue</h1>
+<form class="row" style="margin-bottom:1rem"><input type="search" name="q" value="{{ q }}" placeholder="Search by title or code"><button class="btn sec">Search</button></form>
+<div class="grid">{% for c in courses %}<div class="card"><b>{{ c.code }}</b><h2>{{ c.title }}</h2><p class="muted">{{ c.teacher.display_name }}</p><p>{{ c.description|truncatewords:25 }}</p>
+{% if c.id in enrolled %}<a class="btn sec sm" href="{% url 'course_detail' c.pk %}">Open</a>
+{% elif c.open_enrollment %}<form method="post" action="{% url 'enroll' c.pk %}">{% csrf_token %}<button class="btn sm">Enroll</button></form>
+{% else %}<span class="pill warn">enrollment closed</span>{% endif %}</div>
+{% empty %}<p class="muted">No course found.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="row between"><h1>Users</h1><a class="btn" href="{% url 'admin_user_create' %}">+ New user</a></div>
+<form class="row" style="margin-bottom:1rem"><input type="search" name="q" value="{{ q }}" placeholder="Search username, name, email"><button class="btn sec">Search</button></form>
+<div class="tw"><table><tr><th>Username</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.get_full_name }}</td><td>{{ u.email }}</td><td><span class="pill">{{ u.get_role_display }}</span></td>
+<td>{% if u.is_active %}<span class="pill ok">active</span>{% else %}<span class="pill bad">disabled</span>{% endif %}</td><td><a href="{% url 'admin_user_edit' u.pk %}">Edit</a></td></tr>{% endfor %}</table></div>{% endblock %}

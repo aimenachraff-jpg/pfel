@@ -1,0 +1,17 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}PFEL e-Learning{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+<header class="nav"><div class="in"><a class="brand" href="{% url 'home' %}">🎓 PFEL e-Learning</a>
+{% if user.is_authenticated %}
+<a class="l" href="{% url 'dashboard' %}">Dashboard</a>
+{% if user.is_student %}<a class="l" href="{% url 'catalog' %}">Catalogue</a><a class="l" href="{% url 'my_grades' %}">My grades</a>{% endif %}
+{% if user.is_teacher %}<a class="l" href="{% url 'course_create' %}">New course</a>{% endif %}
+{% if user.is_admin_role %}<a class="l" href="{% url 'admin_users' %}">Users</a><a class="l" href="{% url 'admin_courses' %}">Courses</a>{% endif %}
+<span class="sp"></span>
+<a class="l" href="{% url 'notifications' %}">🔔{% if unread_count %}<span class="badge">{{ unread_count }}</span>{% endif %}</a>
+<span class="muted">{{ user.display_name }} · {{ user.get_role_display }}</span>
+<form method="post" action="{% url 'logout' %}" style="margin:0">{% csrf_token %}<button class="btn sec sm">Log out</button></form>
+{% else %}<span class="sp"></span><a class="l" href="{% url 'login' %}">Log in</a><a class="btn sm" href="{% url 'register' %}">Sign up</a>{% endif %}
+</div></header>
+<main>{% if messages %}<ul class="msgs">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% block content %}{% endblock %}</main></body></html>

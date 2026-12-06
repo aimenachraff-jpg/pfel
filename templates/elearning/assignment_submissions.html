@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h1>{{ a.title }}</h1>
+<p class="muted">{{ course.code }} · due {{ a.due_date|date:"d/m/Y H:i" }} · max {{ a.max_grade }}{% if avg is not None %} · average {{ avg|floatformat:2 }}{% endif %}</p>
+<div class="tw"><table><tr><th>Student</th><th>Status</th><th>Grade</th><th></th></tr>
+{% for st, s in rows %}<tr><td>{{ st.display_name }}</td>
+<td>{% if not s %}<span class="pill bad">not submitted</span>{% elif s.is_graded %}<span class="pill ok">graded</span>{% else %}<span class="pill warn">to grade</span>{% endif %}{% if s.is_late %} <span class="pill bad">late</span>{% endif %}</td>
+<td>{% if s.is_graded %}{{ s.grade|floatformat:"-2" }}{% else %}—{% endif %}</td>
+<td>{% if s %}<a href="{% url 'download_submission' s.pk %}">Download</a> · <a href="{% url 'grade_submission' s.pk %}">Grade</a>{% endif %}</td></tr>{% endfor %}</table></div>
+<p><a href="{% url 'course_detail' course.pk %}">← Back to course</a></p>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Administration</h1>
+<div class="grid"><div class="card"><div class="stat">{{ n_users }}</div>users</div><div class="card"><div class="stat">{{ n_teachers }}</div>teachers</div>
+<div class="card"><div class="stat">{{ n_students }}</div>students</div><div class="card"><div class="stat">{{ n_courses }}</div>courses</div></div>
+<div class="card" style="margin-top:1rem"><div class="row between"><h2>Newest users</h2><a class="btn sm" href="{% url 'admin_user_create' %}">+ New user</a></div>
+{% for u in recent_users %}<div class="item">{{ u.display_name }} <span class="pill">{{ u.get_role_display }}</span></div>{% endfor %}</div>{% endblock %}
