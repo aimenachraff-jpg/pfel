@@ -35,13 +35,9 @@ Dernière exécution vérifiée : **54 tests, 0 échec, 0 erreur** (Python 3.10.
 
 Le dépôt contient un blueprint [render.yaml](https://pfel.onrender.com/) : Render installe les dépendances, collecte les fichiers statiques, applique les migrations et crée les données de démonstration.
 
-[![Déployer sur Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aimenachraff-jpg/pfel)
+[![Link](https://render.com/images/deploy-to-render-button.svg)]([https://render.com/deploy?repo=https://github.com/aimenachraff-jpg/pfel](https://pfel.onrender.com/))
 
 
-
-Chaque `git push` sur `main` redéploie automatiquement le service. Si `DEMO_PASSWORD` est laissé vide, un mot de passe aléatoire est généré et affiché dans les logs de déploiement.
-
-**Limites du plan gratuit :** le service s'endort après 15 minutes sans trafic (réveil en une minute environ) et son disque est éphémère. La base SQLite, les fichiers téléversés et les comptes créés sont donc réinitialisés à chaque redéploiement, redémarrage ou mise en veille ; `start.sh` recrée la base et les données de démonstration à chaque réveil. Pour conserver les données, utiliser Render Postgres (gratuit pendant 30 jours) ou un hébergement avec disque persistant.
 
 ## Scénario de démonstration (5 min)
 
