@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pfel
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: "bash build.sh"
+    startCommand: "bash start.sh"
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEMO_PASSWORD
+        sync: false
