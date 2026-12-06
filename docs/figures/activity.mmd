@@ -1,17 +1,17 @@
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EAF2F8","primaryBorderColor":"#1F3A5F","primaryTextColor":"#1F2933","lineColor":"#5A6570","fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"20px"}}}%%
 flowchart TD
-  A([Teacher creates assignment]) --> B[Students notified]
-  B --> C{Student submits?}
-  C -- no --> C2[Shown as not submitted]
-  C -- yes --> D{File valid?}
-  D -- no --> E[Show error] --> C
-  D -- yes --> F{Past deadline?}
-  F -- yes --> G[Save and flag LATE]
-  F -- no --> H[Save submission]
-  G --> I[Teacher notified]
+  A([L'enseignant crée un devoir]) --> B[Étudiants notifiés]
+  B --> C{L'étudiant soumet ?}
+  C -- non --> C2[Affiché comme non soumis]
+  C -- oui --> D{Fichier valide ?}
+  D -- non --> E[Afficher l'erreur] --> C
+  D -- oui --> F{Date limite dépassée ?}
+  F -- oui --> G[Enregistrer et marquer EN RETARD]
+  F -- non --> H[Enregistrer la soumission]
+  G --> I[Enseignant notifié]
   H --> I
-  I --> J[Teacher reviews and grades]
-  J --> K{Grade valid?}
-  K -- no --> L[Show error] --> J
-  K -- yes --> M[Save grade and feedback; lock submission]
-  M --> N([Student notified and sees grade])
+  I --> J[L'enseignant consulte et note]
+  J --> K{Note valide ?}
+  K -- non --> L[Afficher l'erreur] --> J
+  K -- oui --> M[Enregistrer note et commentaires ; verrouiller]
+  M --> N([Étudiant notifié et voit sa note])

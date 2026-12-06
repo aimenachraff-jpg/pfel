@@ -49,15 +49,20 @@ classDiagram
     +datetime created_at
   }
 
-  User "1" --> "*" Course : teaches
-  User "1" --> "*" Enrollment : has
-  Course "1" --> "*" Enrollment : receives
-  Course "1" --> "*" Material : contains
-  Material "1" --> "*" MaterialCompletion : tracked by
-  User "1" --> "*" MaterialCompletion : completes
-  Course "1" --> "*" Assignment : contains
-  Assignment "1" --> "*" Submission : receives
-  User "1" --> "*" Submission : makes
-  Course "1" --> "*" Announcement : has
-  User "1" --> "*" Announcement : authors
-  User "1" --> "*" Notification : receives
+  User "1" --> "*" Course : enseigne
+  User "1" --> "*" Enrollment : rejoint
+  Course "1" --> "*" Enrollment : accueille
+  Course "1" --> "*" Material : contient
+  Material "1" --> "*" MaterialCompletion : suivi par
+  User "1" --> "*" MaterialCompletion : termine
+  Course "1" --> "*" Assignment : contient
+  Assignment "1" --> "*" Submission : obtient
+  User "1" --> "*" Submission : effectue
+  Course "1" --> "*" Announcement : diffuse
+  User "1" --> "*" Announcement : publie
+  User "1" --> "*" Notification : obtient
+
+
+
+
+

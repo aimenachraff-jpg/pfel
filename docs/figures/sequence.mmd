@@ -1,23 +1,23 @@
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EAF2F8","primaryBorderColor":"#1F3A5F","primaryTextColor":"#1F2933","lineColor":"#5A6570","actorBkg":"#EAF2F8","actorBorder":"#1F3A5F","signalColor":"#5A6570","signalTextColor":"#1F2933","fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"17px"}}}%%
 sequenceDiagram
-  actor S as Student
-  actor T as Teacher
-  participant V as Views
+  actor S as Étudiant
+  actor T as Enseignant
+  participant V as Vues
   participant P as Permissions
-  participant DB as Database
+  participant DB as Base de données
 
-  S->>V: POST /assignments/{id}/submit (file)
-  V->>P: role=student? enrolled and published?
+  S->>V: POST /assignments/{id}/submit (fichier)
+  V->>P: rôle=étudiant ? inscrit et publié ?
   P-->>V: OK
-  V->>V: validate file (type, size)
-  V->>DB: save Submission (is_late = now > due)
-  V->>DB: create Notification for teacher
-  V-->>S: redirect + success message
+  V->>V: valider le fichier (type, taille)
+  V->>DB: enregistrer Submission (is_late = now > due)
+  V->>DB: créer Notification pour l'enseignant
+  V-->>S: redirection + message de succès
 
   T->>V: POST /teach/submissions/{id}/grade
-  V->>P: teacher owns course?
+  V->>P: l'enseignant possède-t-il le cours ?
   P-->>V: OK
-  V->>V: validate 0 <= grade <= max
-  V->>DB: save grade, feedback, graded_at
-  V->>DB: create Notification for student
-  V-->>T: redirect to submissions list
+  V->>V: valider 0 <= note <= max
+  V->>DB: enregistrer note, commentaires, graded_at
+  V->>DB: créer Notification pour l'étudiant
+  V-->>T: redirection vers la liste des soumissions
